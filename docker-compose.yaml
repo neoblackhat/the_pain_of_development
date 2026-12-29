@@ -1,0 +1,29 @@
+services:
+  app:
+    # Участник кладет свой Dockerfile в директорию конкретной задачи
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: craft_arena_app
+    ports:
+      - "8080:8080"
+    volumes:
+      # Папка для проверки персистентности (сохранения данных на диск)
+      - ./data:/app/data
+    deploy:
+      resources:
+        limits:
+          # Жестко режем процессор (половина одного ядра)
+          cpus: '0.50'
+          # Жестко режем оперативку (при превышении сработает OOM Killer)
+          memory: 64M
+        reservations:
+          memory: 16M
+    # Запрещаем автоматический перезапуск при падении, чтобы сразу видеть краши
+    restart: "no"
+    # Ограничиваем количество открытых файловых дескрипторов (защита от утечки сокетов)
+    ulimits:
+      nofile:
+        soft: 1024
+        hard: 1024
+
