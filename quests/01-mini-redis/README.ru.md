@@ -1,53 +1,53 @@
-# Quest [XX]: [Quest Title]
+# Квест [XX]: [Название задачи]
 
 **[English](README.md) | [Русский](README.ru.md)**
 
-## Context & Goal
-[1–2 paragraphs: What real-world engineering problem are we solving, and why do modern frameworks hide its complexity?]
+## Контекст и цель
+[1–2 абзаца: какую реальную инженерную задачу мы решаем и почему готовые фреймворки здесь скрывают суть проблемы.]
 
-## Hard Constraints (Rules of the Game)
-1. **Zero Magic:** Use **only** your language's standard library (no web frameworks, ORMs, pre-built DB clients, or third-party parsers).
-2. **Resource Limits:** The application runs inside a Docker container restricted to **[0.5 CPU / 64 MB RAM]**.
-3. **No Blind Generation:** Write all code yourself. If you use AI for hints, you must be able to explain every single line and rewrite it from scratch without looking.
+## Жёсткие ограничения (Правила игры)
+1. **Запрет на магию:** Разрешена только стандартная библиотека языка (никаких веб-фреймворков, ORM, готовых клиентов БД и сторонних парсеров).
+2. **Лимиты среды:** Приложение запускается в Docker-контейнере с жёстким ограничением ресурсов: **[0.5 CPU / 64 МБ RAM]**.
+3. **Запрет на слепую генерацию:** Весь код должен быть написан самостоятельно. Если вы использовали ИИ для подсказки, вы обязаны уметь объяснить каждую строчку и переписать её с нуля без подглядывания.
 
 ---
 
-## Contract (Input & Output)
-* **Interface:** [e.g., TCP port 8080 / HTTP / stdin to stdout / File `data.bin`]
-* **Request / Input Format:**
+## Контракт (Вход и Выход)
+* **Интерфейс взаимодействия:** [Например: TCP-порт 8080 / HTTP / Чтение из stdin, вывод в stdout / Файл data.bin]
+* **Формат запроса / входных данных:**
   ```text
-  [Example of incoming message or file structure]
+  [Пример входящего сообщения или структуры файла]
   ```
-* **Response / Output Format:**
+* **Формат ответа / результата:**
   ```text
-  [Example of expected response or output]
+  [Пример ожидаемого ответа или результата работы]
   ```
-* **Error Handling:** [How the app should react to malformed input, dropped connections, or permission errors—golden rule: never crash with an unhandled exception.]
+* **Обработка ошибок:** [Что программа должна делать при битых данных, обрыве связи или нехватке прав — главное правило: не падать с необработанным исключением].
 
 ---
 
-## Stages of Pain
+## Этапы прохождения боли
 
-### Stage 1: Naive Implementation (Happy Path)
-[Build a basic version that works for a single user and clean input.]
-* **Focus:** [What to pay attention to, e.g., byte stream parsing or basic data structures.]
+### Этап 1: Наивная реализация (Happy Path)
+[Сделать базовую версию, которая работает для 1 пользователя и идеальных данных.]
+* **Фокус этапа:** [На что обратить внимание, например: парсинг байтового потока или базовая структура данных].
 
-### Stage 2: Resource Limits (Memory / CPU)
-[Escalate conditions: input file grows to 10 GB under a 64 MB RAM limit, or load spikes to 1,000 RPS.]
-* **The Pain:** [Why the Stage 1 solution dies with OOM or hangs here, and what to explore: buffering, streaming, algorithmic complexity.]
+### Этап 2: Удар по ресурсам (Память / CPU)
+[Усложнение условий: файл вырастает до 10 ГБ при лимите 64 МБ RAM, или нагрузка вырастает до 1000 RPS.]
+* **Боль этапа:** [Почему решение из Этапа 1 здесь умрёт с OutOfMemory или повиснет, и куда копать: буферизация, стриминг, алгоритмическая сложность].
 
-### Stage 3: Concurrency & Race Conditions
-[500 clients hit the system simultaneously, or parallel workers run concurrently.]
-* **The Pain:** [Data races, deadlocks, file descriptor/socket exhaustion.]
+### Этап 3: Конкурентность и Гонки
+[В систему одновременно стучатся 500 клиентов или запускаются параллельные воркеры.]
+* **Боль этапа:** [Data races, дедлоки, исчерпание файловых дескрипторов/сокетов].
 
-### Stage 4: Chaos Engineering (Fault Tolerance)
-[Sudden `kill -9` mid-write, network drop mid-packet, corrupted input data.]
-* **The Pain:** [Atomic operations, idempotency, proper resource cleanup (Graceful Shutdown).]
+### Этап 4: Хаос-инжиниринг (Отказоустойчивость)
+[Внезапный `kill -9` во время записи, обрыв сети на полуслове, битые данные на входе.]
+* **Боль этапа:** [Атомарность операций, идемпотентность, корректное освобождение ресурсов (Graceful Shutdown)].
 
 ---
 
-## Self-Review Checklist
-Answer these questions after finishing your code without Googling:
-1. [Question about memory or disk bottlenecks]
-2. [Question about behavior during network failures or timeouts]
-3. [Question about bottlenecks when scaling 10x]
+## Чек-лист на защиту (Вопросы самому себе)
+Ответь на эти вопросы после сдачи кода, не заглядывая в гугл:
+1. [Вопрос про узкое место по памяти или диску]
+2. [Вопрос про поведение при сетевом сбое или таймауте]
+3. [Вопрос про узкое место при масштабировании в 10 раз]
